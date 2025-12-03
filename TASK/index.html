@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bundle & Save</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #fff;
+        padding: 30px;
+        display: flex;
+        justify-content: center;
+    }
+
+    .container {
+        width: 400px;
+    }
+
+    h2 {
+        text-align: center;
+        color: #1f8f79;
+        margin-bottom: 15px;
+    }
+
+    .bundle {
+        border: 1.5px solid #d1d1d1;
+        border-radius: 5px;
+        padding: 20px;
+        margin-bottom: 12px;
+        position: relative;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .bundle.active {
+        border: 2px solid #1f8f79;
+        background: #e8f9f5;
+    }
+
+    .bundle-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .left-section {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+    }
+
+    .middle-section {
+        font-size: 17px;
+        font-weight: bold;
+    }
+
+    .right-section {
+        text-align: right;
+    }
+
+    .discount {
+        font-size: 14px;
+        color: #1f8f79;
+        font-weight: bold;
+    }
+
+    .tag {
+        background: #1f8f79;
+        color: #fff;
+        padding: 3px 8px;
+        border-radius: 5px;
+        font-size: 12px;
+    }
+
+    .expand {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.35s ease;
+        margin-top: 10px;
+    }
+
+    .bundle.active .expand {
+        max-height: 300px;
+    }
+
+    .row {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 10px;
+        align-items: center;
+    }
+
+    .row label {
+        width: 20px;
+    }
+
+    select {
+        width: 130px;
+        padding: 5px;
+        border-radius: 5px;
+        border: 1px solid #888;
+    }
+
+    .total-row {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 20px;
+        font-size: 16px;
+        font-weight: bold;
+    }
+
+    .shipping { margin-top: 10px;
+        font-size: 14px;
+        font-weight: bold;
+    }
+
+    button {
+        width: 100%;
+        margin-top: 20px;
+        background: #0f8c68;
+        color: white;
+        padding: 15px;
+        border-radius: 8px;
+        border: none;
+        font-size: 18px;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Bundle & Save</h2>
+
+    <div class="bundle" onclick="selectBundle(this)">
+        <div class="bundle-header">
+            <div class="left-section">
+                <input type="radio" name="bundle">
+                <span>1 Pair</span>
+            </div>
+
+            <div class="middle-section">DKK 195.00</div>
+
+            <div class="right-section">
+                <div class="discount">50% OFF</div>
+            </div>
+        </div>
+
+        <div class="expand">
+            <div class="row">
+                <label>#1</label>
+                <select><option>S</option><option>M</option><option>L</option></select>
+                <select><option>Colour</option></select>
+            </div>
+
+            <div class="row">
+                <label>#2</label>
+                <select><option>S</option><option>M</option><option>L</option></select>
+                <select><option>Colour</option></select>
+            </div>
+        </div>
+    </div>
+
+    <div class="bundle" onclick="selectBundle(this)">
+        <div class="bundle-header">
+            <div class="left-section">
+                <input type="radio" name="bundle">
+                <span>2 Pair</span>
+            </div>
+            
+            <div class="middle-section">DKK 345.00</div>
+
+            <div class="right-section">
+                <span class="tag">Most Popular</span><br>
+                <div class="discount">40% OFF</div>
+            </div>
+        </div>
+
+        <div class="expand">
+            <div class="row">
+                <label>#1</label>
+                <select><option>S</option><option>M</option><option>L</option></select>
+                <select><option>Colour</option></select>
+            </div>
+
+            <div class="row">
+                <label>#2</label>
+                <select><option>S</option><option>M</option><option>L</option></select>
+                <select><option>Colour</option></select>
+            </div>
+        </div>
+    </div>
+
+    <div class="bundle" onclick="selectBundle(this)">
+        <div class="bundle-header">
+            <div class="left-section">
+                <input type="radio" name="bundle">
+                <span>3 Pair</span>
+            </div>
+
+            <div class="middle-section">DKK 528.00</div>
+
+            <div class="right-section">
+                <div class="discount">60% OFF</div>
+            </div>
+        </div>
+
+        <div class="expand">
+            <div class="row">
+                <label>#1</label>
+                <select><option>S</option><option>M</option><option>L</option></select>
+                <select><option>Colour</option></select>
+            </div>
+
+            <div class="row">
+                <label>#2</label>
+                <select><option>S</option><option>M</option><option>L</option></select>
+                <select><option>Colour</option></select>
+            </div>
+        </div>
+    </div>
+
+    <div class="shipping">Free 2 Day Shipping</div>
+
+<div class="total-row">
+    <span class="total-combined">Total: DKK 360.00</span>
+</div>
+
+
+    <button>+ Add to Cart</button>
+
+</div>
+
+<script>
+function selectBundle(bundle) {
+    document.querySelectorAll(".bundle").forEach(b => {
+        b.classList.remove("active");
+        b.querySelector("input[type='radio']").checked = false;
+    });
+
+    bundle.classList.add("active");
+    bundle.querySelector("input[type='radio']").checked = true;
+}
+</script>
+
+</body>
+</html>
